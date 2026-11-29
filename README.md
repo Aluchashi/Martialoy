@@ -124,6 +124,35 @@ active manifests are in `cache/mars/`; see [`docs/data.md`](docs/data.md) for
 processing notes and [`docs/references.md`](docs/references.md) for citations
 and model assumptions.
 
+### NASA and JPL sources
+
+The project uses locally cached Mars terrain products and published mission
+references; it does **not** call a NASA API at runtime and does not require a
+NASA API key.
+
+- The active Jezero elevation file is the USGS Astrogeology Mars 2020 CTX DEM
+  mosaic (`M20_JezeroCrater_CTXDEM_20m.tif`, prepared as
+  `cache/mars/jezero_dem.tif`). Its source record identifies Mars
+  Reconnaissance Orbiter Context Camera (CTX) data. The local basemap is the
+  CTX mosaic described in the table above, packaged as
+  `cache/mars/basemap.pmtiles`.
+- NASA Mars Trek and NASA Planetary Data System are listed in the local data
+  manifest and project references. NASA/JPL Mars 2020 / Perseverance pages
+  provide citations for selected rover model inputs, including mass, maximum
+  speed, and MMRTG output. NASA Mars Fact Sheet values provide Mars radius and
+  gravity used in calculations.
+- The Human profile cites NASA spacesuit and Apollo material for context, but
+  several Human values are draft or engineering estimates, not published NASA
+  measurements. HiRISE imagery and CRISM mineral context are documented as
+  possible extensions and are not active MVP map layers.
+- No use of `data.nasa.gov`, `api.nasa.gov`, or NASA Earthdata was found in the
+  current application code or active data manifests. NASA/JPL references are
+  source citations for selected values, not a live JPL API integration.
+
+See [`docs/references.md`](docs/references.md) for the value-by-value source
+list and [`cache/mars/manifest.json`](cache/mars/manifest.json) for the active
+local data manifest.
+
 Validate the local data configuration with:
 
 ```powershell
